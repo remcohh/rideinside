@@ -1,0 +1,6 @@
+{
+	"appId": "io.ionic.starter",
+	"appName": "ride-inside",
+	"webDir": "www",
+	"bundledWebRuntime": false
+}
