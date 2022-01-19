@@ -1,0 +1,38 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Cockpit({{ folder }})</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-grid class="ion-text-center">
+    <ion-row>
+      <ion-col>
+        rpm
+      </ion-col>
+      <ion-col>
+        power
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <h1>{{performanceData.cadence}}</h1>
+      </ion-col>
+      <ion-col>
+        <h1>{{performanceData.power}}</h1>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+
+  <div id="container">
+    <button (click)="this.connect()">Connect</button>
+    <button (click)="this.upload()">Upload</button>
+    <button (click)='startTimer()'>Start Timer</button>
+
+
+  </div>
+</ion-content>
