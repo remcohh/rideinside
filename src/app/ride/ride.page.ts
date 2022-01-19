@@ -8,10 +8,10 @@ import { PerformanceData} from '../../models/performance-data';
 
 @Component({
   selector: 'app-folder',
-  templateUrl: './cockpit.page.html',
-  styleUrls: ['./cockpit.page.scss'],
+  templateUrl: './ride.page.html',
+  styleUrls: ['./ride.page.scss'],
 })
-export class CockpitPage implements OnInit {
+export class RidePage implements OnInit {
   public folder: string;
   performanceData: PerformanceData = {power: 0, cadence:0};
 
@@ -23,7 +23,6 @@ export class CockpitPage implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.folder = this.activatedRoute.snapshot.paramMap.get('id');
     this.bikeService.performanceData.subscribe((pd)=>{
       this.performanceData = pd;
     });

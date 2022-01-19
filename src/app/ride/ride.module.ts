@@ -4,17 +4,17 @@ import { FormsModule } from '@angular/forms';
 
 import { IonicModule } from '@ionic/angular';
 
-import { FolderPageRoutingModule } from './cockpit-routing.module';
+import { RideRoutingModule } from './ride-routing.module';
 
-import { CockpitPage } from './cockpit.page';
+import { RidePage } from './ride.page';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    FolderPageRoutingModule
+    RideRoutingModule
   ],
-  declarations: [CockpitPage]
+  declarations: [RidePage]
 })
-export class CockpitModule {}
+export class RideModule {}

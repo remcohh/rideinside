@@ -6,8 +6,10 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   public appPages = [
-    { title: 'Cockpit', url: '/cockpit/default', icon: 'warning' },
-    { title: 'Devices', url: '/folder/Inbox', icon: 'warning' },
+    { title: 'Just ride', url: '/ride', icon: 'play' },
+    { title: 'Interval training', url: '/interval', icon: 'timer' },
+    { title: 'Scenic ride', url: '/scenic', icon: 'sunny' },
+    { title: 'Games', url: '/games', icon: 'game-controller' },
   ];
   constructor() {}
 }

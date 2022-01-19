@@ -4,16 +4,24 @@ import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 const routes: Routes = [
   {
     path: '',
-    redirectTo: 'folder/Inbox',
+    redirectTo: 'ride',
     pathMatch: 'full'
   },
   {
-    path: 'folder/:id',
-    loadChildren: () => import('./folder/folder.module').then( m => m.FolderPageModule)
+    path: 'ride',
+    loadChildren: () => import('./ride/ride.module').then(m => m.RideModule)
   },
   {
-    path: 'cockpit/:id',
-    loadChildren: () => import('./cockpit/cockpit.module').then( m => m.CockpitModule)
+    path: 'interval',
+    loadChildren: () => import('./ride/ride.module').then(m => m.RideModule) // temp
+  },
+  {
+    path: 'scenic',
+    loadChildren: () => import('./ride/ride.module').then(m => m.RideModule) // temp
+  },
+  {
+    path: 'games',
+    loadChildren: () => import('./ride/ride.module').then(m => m.RideModule) // temp
   }
 ];
 
