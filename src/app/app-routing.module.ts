@@ -22,6 +22,10 @@ const routes: Routes = [
   {
     path: 'games',
     loadChildren: () => import('./ride/ride.module').then(m => m.RideModule) // temp
+  },
+  {
+    path: 'settings',
+    loadChildren: () => import('./settings/settings.module').then(m => m.SettingsModule)
   }
 ];
 

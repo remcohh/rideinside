@@ -10,6 +10,7 @@ export class AppComponent {
     { title: 'Interval training', url: '/interval', icon: 'timer' },
     { title: 'Scenic ride', url: '/scenic', icon: 'sunny' },
     { title: 'Games', url: '/games', icon: 'game-controller' },
+    { title: 'Settings', url: '/settings', icon: 'settings' },
   ];
   constructor() {}
 }
