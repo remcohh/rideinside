@@ -7,7 +7,7 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" class="ion-padding">
   <ion-grid class="ion-text-center">
     <ion-row>
       <ion-col>
@@ -25,13 +25,15 @@
         <h1>{{performanceData.power}}</h1>
       </ion-col>
     </ion-row>
+    <ion-row>
+      <ion-col>
+        <ion-segment>
+          <ion-segment-button (click)="this.connect()">Connect</ion-segment-button>
+          <ion-segment-button (click)="this.upload()">Upload</ion-segment-button>
+        </ion-segment>
+      </ion-col>
+    </ion-row>
   </ion-grid>
 
 
-  <div id="container">
-    <button (click)="this.connect()">Connect</button>
-    <button (click)="this.upload()">Upload</button>
-
-
-  </div>
 </ion-content>
