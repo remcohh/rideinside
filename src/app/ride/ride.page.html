@@ -27,13 +27,31 @@
     </ion-row>
     <ion-row>
       <ion-col>
-        <ion-segment>
-          <ion-segment-button (click)="this.connect()">Connect</ion-segment-button>
-          <ion-segment-button (click)="this.upload()">Upload</ion-segment-button>
-        </ion-segment>
+        time
+      </ion-col>
+      <ion-col>
+        hr
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <h2>{{time}}</h2>
+      </ion-col>
+      <ion-col>
+        <h1>0</h1>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <ion-button (click)="this.connect()">Connect</ion-button>
+        <ion-button (click)="this.start()">Start</ion-button>
+        <ion-button (click)="this.stop()">Stop</ion-button>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col *ngIf = "this.downloadUrl" class="ion-text-center">
+        <a [href]="this.downloadUrl" download="ride.gpx">download</a>
       </ion-col>
     </ion-row>
   </ion-grid>
-
-
 </ion-content>
