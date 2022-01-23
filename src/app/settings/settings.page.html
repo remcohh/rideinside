@@ -29,7 +29,7 @@
       <h3>App connections</h3>
     </ion-item>
     <ion-item class="ion-padding">
-      <a href="https://www.strava.com/oauth/authorize?client_id=4456&redirect_uri=http://localhost:8100/strava_auth&response_type=code&scope=read_all,profile:read_all,activity:read_all,activity:write">
+      <a [href]="this.oauthUrl">
         <ion-img src="assets/icons/strava_connect.png"></ion-img>
       </a>
     </ion-item>
