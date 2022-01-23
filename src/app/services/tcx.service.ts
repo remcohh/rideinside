@@ -34,7 +34,7 @@ export class TcxService {
           time: new Date(tp.time),
           altitudeMeters: 0,
           distanceMeters: totalDistance, //tp.distance,
-          heartRateBpm: new HeartRateBpm(0),
+          heartRateBpm: new HeartRateBpm(tp.heartRate),
           cadence: tp.cadence,
           sensorState: 'Present',
           extensions: new TrackPointExtensions({

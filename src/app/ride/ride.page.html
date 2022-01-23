@@ -38,7 +38,7 @@
         <h2>{{time}}</h2>
       </ion-col>
       <ion-col>
-        <h1>0</h1>
+        <h1>{{this.heartRateData.heartRate}}</h1>
       </ion-col>
     </ion-row>
     <ion-row>
@@ -59,10 +59,11 @@
     </ion-row>
     <ion-row>
       <ion-col>
-        <ion-button (click)="this.connect()">Connect</ion-button>
+        <ion-button (click)="this.connectBike()">Connect bike</ion-button>
+        <ion-button (click)="this.connectHr()">Connect hr sensor</ion-button>
         <ion-button (click)="this.start()">Start</ion-button>
         <ion-button *ngIf="this.started" (click)="this.stop()">Stop</ion-button>
-        <ion-button *ngIf="this.hasStravaToken && this.downloadUrl" (click)="this.upload()">Upload</ion-button>
+        <ion-button *ngIf="this.hasStravaToken" (click)="this.upload()">Upload</ion-button>
       </ion-col>
     </ion-row>
     <ion-row>
