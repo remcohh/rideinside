@@ -1,4 +1,6 @@
 import { Component, OnInit, Renderer2 } from '@angular/core';
+import {StorageService} from '../services/storage.service';
+
 import { ActivatedRoute } from '@angular/router';
 
 
@@ -9,7 +11,10 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class SettingsPage implements OnInit {
   dark = false;
-  constructor(private renderer: Renderer2) { }
+  constructor(
+    private renderer: Renderer2,
+    private storage: StorageService
+  ) { }
 
   ngOnInit() {
     this.dark = document.body.classList[0] === 'dark';
@@ -17,6 +22,7 @@ export class SettingsPage implements OnInit {
 
   toggleDarkModeHandler = () => {
     this.dark = !this.dark;
+    this.storage.set('dark_mode', this.dark);
     if(this.dark){
       this.renderer.addClass(document.body, 'dark');
     }else{

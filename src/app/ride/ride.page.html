@@ -43,9 +43,26 @@
     </ion-row>
     <ion-row>
       <ion-col>
+        lap
+      </ion-col>
+      <ion-col>
+        speed
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <h2>00:00:00</h2>
+      </ion-col>
+      <ion-col>
+        <h1>{{performanceData.speed.toFixed(1)}}</h1>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
         <ion-button (click)="this.connect()">Connect</ion-button>
         <ion-button (click)="this.start()">Start</ion-button>
-        <ion-button (click)="this.stop()">Stop</ion-button>
+        <ion-button *ngIf="this.started" (click)="this.stop()">Stop</ion-button>
+        <ion-button *ngIf="this.hasStravaToken && this.downloadUrl" (click)="this.upload()">Upload</ion-button>
       </ion-col>
     </ion-row>
     <ion-row>

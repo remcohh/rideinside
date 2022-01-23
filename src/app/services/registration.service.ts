@@ -7,7 +7,6 @@ import {Observable, timer} from 'rxjs';
 })
 export class RegistrationService {
   elapsed: Observable<number>;
-
   constructor() {
   }
 

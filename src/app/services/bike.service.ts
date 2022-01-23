@@ -3,17 +3,17 @@ import {indoorBikeData} from '../../lib/indoor-bike-data.js';
 import {BehaviorSubject} from 'rxjs';
 import type {PerformanceData} from '../../models/performance-data';
 import { filters } from '../../configuration/bluetooth';
-
+import {CycleCalculatorService} from './cycle-calculator.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class BikeService {
-  initialPerformanceData: PerformanceData = {power: 0, cadence: 0};
+  initialPerformanceData: PerformanceData = {power: 0, cadence: 0, speed: 0};
   performanceDataSource = new BehaviorSubject(this.initialPerformanceData);
   performanceData = this.performanceDataSource.asObservable();
 
-  constructor() {}
+  constructor(private cycleCalculatorService: CycleCalculatorService) {}
 
   connect() {
     console.log('Connecting to bike');
@@ -28,8 +28,10 @@ export class BikeService {
             c.addEventListener(
               'characteristicvaluechanged',
               (v) => {
-                console.log('Sending new value', v.srcElement.value);
-                this.performanceDataSource.next(indoorBikeData.decode(v.target.value));
+                const cycleData = indoorBikeData.decode(v.target.value);
+                const speed = this.cycleCalculatorService.speedFromPower(cycleData.power)
+                cycleData.speed = speed;
+                this.performanceDataSource.next(cycleData);
               }
             );
           })

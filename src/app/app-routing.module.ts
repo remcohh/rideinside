@@ -8,6 +8,10 @@ const routes: Routes = [
     pathMatch: 'full'
   },
   {
+    path: 'strava_auth',
+    loadChildren: () => import('./strava_auth/strava_auth.module').then(m => m.StravaAuthModule),
+  },
+  {
     path: 'ride',
     loadChildren: () => import('./ride/ride.module').then(m => m.RideModule)
   },
