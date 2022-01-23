@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { Storage } from '@ionic/storage-angular';
 import { HttpClient } from '@angular/common/http';
 import {Router} from '@angular/router';
+import {environment} from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -16,10 +17,10 @@ export class StravaService {
 
   async getAccessToken(params) {
     this.http
-      .post(`https://www.strava.com/api/v3/oauth/token`,
+      .post(environment.strava.tokenUrl,
         {
-          client_id: 4456,
-          client_secret: 'f148ef280fb450832f95bfef9abbb26f5bce02cb',
+          client_id: environment.strava.clientId,
+          client_secret: environment.strava.clientSecret,
           ... params
         }
       )
@@ -48,7 +49,7 @@ export class StravaService {
     formData.append('data_type', 'tcx');
     formData.append('file', blob, 'ride.tcx');
 
-    const response = await fetch('https://www.strava.com/api/v3/uploads', {
+    const response = await fetch(environment.strava.uploadUrl, {
       method: 'POST',
       body: formData,
       headers

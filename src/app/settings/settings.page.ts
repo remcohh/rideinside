@@ -1,8 +1,6 @@
 import { Component, OnInit, Renderer2 } from '@angular/core';
 import {StorageService} from '../services/storage.service';
-
-import { ActivatedRoute } from '@angular/router';
-
+import {environment} from '../../environments/environment';
 
 @Component({
   selector: 'app-folder',
@@ -11,6 +9,7 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class SettingsPage implements OnInit {
   dark = false;
+  oauthUrl: string;
   constructor(
     private renderer: Renderer2,
     private storage: StorageService
@@ -18,6 +17,7 @@ export class SettingsPage implements OnInit {
 
   ngOnInit() {
     this.dark = document.body.classList[0] === 'dark';
+    this.oauthUrl = environment.strava.oauthUrl;
   }
 
   toggleDarkModeHandler = () => {
