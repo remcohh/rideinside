@@ -8,7 +8,6 @@ export const environment = {
     oauthUrl: 'https://www.strava.com/oauth/authorize?client_id=4456&redirect_uri=http://localhost:8100/strava_auth&response_type=code&scope=read_all,profile:read_all,activity:read_all,activity:write',
     tokenUrl: 'https://www.strava.com/api/v3/oauth/token',
     uploadUrl: 'https://www.strava.com/api/v3/uploads',
-    redirectUri: 'http://localhost:8100/strava_auth',
     clientId: '4456',
     clientSecret: 'f148ef280fb450832f95bfef9abbb26f5bce02cb'
   }
