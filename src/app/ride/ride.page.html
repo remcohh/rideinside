@@ -1,75 +1,15 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-buttons slot="start">
-      <ion-menu-button></ion-menu-button>
-    </ion-buttons>
-    <ion-title>Just ride</ion-title>
-  </ion-toolbar>
-</ion-header>
+<app-dashboard
+  [performanceData]="performanceData"
+  [heartRateData]="heartRateData"
+  [time]="time"
+  [lapTime]="lapTime"
+  [started]="registration.started"
+  (timerStart)="start()"
+  (timerStop)="stop()"
+  (timerLap)="lap()"
+  (connectBike)="connectBike()"
+  (connectHrm)="connectHr()"
+  (timerUpload)="upload()"
 
-<ion-content [fullscreen]="true" class="ion-padding">
-  <ion-grid class="ion-text-center">
-    <ion-row>
-      <ion-col>
-        rpm
-      </ion-col>
-      <ion-col>
-        power
-      </ion-col>
-    </ion-row>
-    <ion-row>
-      <ion-col>
-        <h1>{{performanceData.cadence}}</h1>
-      </ion-col>
-      <ion-col>
-        <h1>{{performanceData.power}}</h1>
-      </ion-col>
-    </ion-row>
-    <ion-row>
-      <ion-col>
-        time
-      </ion-col>
-      <ion-col>
-        hr
-      </ion-col>
-    </ion-row>
-    <ion-row>
-      <ion-col>
-        <h2>{{time}}</h2>
-      </ion-col>
-      <ion-col>
-        <h1>{{this.heartRateData.heartRate}}</h1>
-      </ion-col>
-    </ion-row>
-    <ion-row>
-      <ion-col>
-        lap
-      </ion-col>
-      <ion-col>
-        speed
-      </ion-col>
-    </ion-row>
-    <ion-row>
-      <ion-col>
-        <h2>00:00:00</h2>
-      </ion-col>
-      <ion-col>
-        <h1>{{performanceData.speed.toFixed(1)}}</h1>
-      </ion-col>
-    </ion-row>
-    <ion-row>
-      <ion-col>
-        <ion-button (click)="this.connectBike()">Connect bike</ion-button>
-        <ion-button (click)="this.connectHr()">Connect hr sensor</ion-button>
-        <ion-button (click)="this.start()">Start</ion-button>
-        <ion-button *ngIf="this.started" (click)="this.stop()">Stop</ion-button>
-        <ion-button *ngIf="this.hasStravaToken" (click)="this.upload()">Upload</ion-button>
-      </ion-col>
-    </ion-row>
-    <ion-row>
-      <ion-col *ngIf = "this.downloadUrl" class="ion-text-center">
-        <a [href]="this.downloadUrl" download="ride.gpx">download</a>
-      </ion-col>
-    </ion-row>
-  </ion-grid>
-</ion-content>
+></app-dashboard>
+

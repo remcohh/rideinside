@@ -1,0 +1,27 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="metrics">
+    <app-metric class='metric' label="rpm" [value]="performanceData.cadence"></app-metric>
+    <app-metric class='metric' label="power" [value]="performanceData.power"></app-metric>
+    <app-metric class='metric' label="time" [value]="time"></app-metric>
+    <app-metric class='metric' label="hr" [value]="heartRateData.heartRate"></app-metric>
+    <app-metric class='metric' label="lap" [value]="lapTime"></app-metric>
+    <app-metric class='metric' label="speed" [value]="performanceData.speed.toFixed(1)"></app-metric>
+  </div>
+
+  <div class='buttons'>
+    <ion-button (click)="this.connectBikeHandler()">Connect bike</ion-button>
+    <ion-button (click)="this.connectHrmHandler()">Connect hr</ion-button>
+    <ion-button *ngIf="!started" (click)="timerStartHandler()">Start</ion-button>
+    <ion-button *ngIf="started" (click)="timerLapHandler()">Lap</ion-button>
+    <ion-button *ngIf="started" (click)="timerStopHandler()">Stop</ion-button>
+    <ion-button *ngIf="true" (click)="timerUploadHandler()">Upload</ion-button>
+  </div>
+</ion-content>
