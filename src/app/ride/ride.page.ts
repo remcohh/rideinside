@@ -38,7 +38,7 @@ export class RidePage implements OnInit, OnDestroy {
   constructor(
     private activatedRoute: ActivatedRoute,
     private bluetoothService: BluetoothService,
-    private registration: RegistrationService,
+    public registration: RegistrationService,
     private storage: StorageService,
     private tcxService: TcxService,
     private sanitizer:  DomSanitizer,
